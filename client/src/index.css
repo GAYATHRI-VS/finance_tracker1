@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0d1117;
+  --color-surface: #161e2d;
+  --color-border: #252f3f;
+  --color-text: #e8eaee;
+  --color-muted: #6b7a94;
+  --color-income: #10b981;
+  --color-expense: #f43f5e;
+  --color-accent: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(16,185,129,0); }
+  50% { box-shadow: 0 0 20px rgba(16,185,129,0.2); }
+}
+
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+.animate-slide-in { animation: slideIn 0.3s ease forwards; }
+
+.card-hover {
+  transition: all 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #374151;
+}
+
+/* Form inputs */
+.input-field {
+  @apply w-full bg-obsidian-900 border border-obsidian-700 rounded-lg px-4 py-2.5 text-obsidian-100
+         placeholder-obsidian-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500
+         transition-colors duration-200 font-body text-sm;
+}
+
+.btn-primary {
+  @apply bg-emerald-500 hover:bg-emerald-600 text-obsidian-950 font-semibold
+         px-6 py-2.5 rounded-lg transition-all duration-200 text-sm
+         disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-obsidian-800 hover:bg-obsidian-700 text-obsidian-100 font-medium
+         px-6 py-2.5 rounded-lg border border-obsidian-700 transition-all duration-200 text-sm;
+}
+
+.btn-danger {
+  @apply bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 hover:text-rose-300
+         px-3 py-1.5 rounded-md border border-rose-500/20 transition-all duration-200 text-xs font-medium;
+}
